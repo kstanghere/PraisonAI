@@ -456,11 +456,13 @@ def _smtp_list_emails(limit: int = 10, folder: str = "INBOX") -> str:
             subject = _decode_header_value(msg.get("Subject", "(no subject)"))
             sender = msg.get("From", "unknown")
             date = msg.get("Date", "")
+            mid = msg.get("Message-ID", "")
             preview = _extract_body_preview(msg)
             results.append(
                 f"- From: {sender}\n"
                 f"  Subject: {subject}\n"
                 f"  Preview: {preview}{'...' if len(preview) >= 100 else ''}\n"
+                f"  ID: {mid}\n"
                 f"  Date: {date}"
             )
         mail.logout()
